@@ -20,7 +20,8 @@ O‘zbekistonning zamonaviy to‘y taklifnomalari uslubida yaratilgan, Telegram 
 - [x] Asosiy taklifnoma UI/UX, konvert ochilishi, animatsiyalar, musiqa, taymer va xarita yaratildi
 - [x] RSVP + Supabase + Telegram Bot bildirishnomasi + Lottie (`rsvp-success.json`) animatsiyasi integratsiya qilindi
 - [x] To‘y uslubiga mos nafis scroll animatsiyalari (`ScrollProgress`, `AmbientPetals`, `Reveal` variantlari, gul chiziqlari yoyilishi va oltin nur) qo‘shildi
+- [x] RSVP bo‘limiga To‘yona karta raqami (`9860483596325222`), nusxalash tugmasi va ixtiyoriy rasm yuborish (`sendPhoto`) qo‘shildi
 - [x] `tsc --noEmit` 0 ta xatolik bilan o‘tdi
-- [x] `npm run build` muvaffaqiyatli yakunlandi (`/`, `/api/rsvp`, `/opengraph-image`)
+- [x] `npm run build` muvaffaqiyatli yakunlandi (`/`, `/api/og`, `/api/rsvp`)
 - [x] Ishlab turgan server (`http://localhost:3000`) tekshirildi (`GET /` → `200`, `POST /api/rsvp` → `200 {"ok":true}`, validatsiya `400`)
 - [x] `README.md` va deploy ko‘rsatmalari yangilandi
