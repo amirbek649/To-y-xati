@@ -73,8 +73,8 @@ export interface WeddingConfig {
 export const wedding: WeddingConfig = {
   couple: {
     groom: "Zufarbek",
-    bride: "Madina",
-    monogram: "Z & M",
+    bride: "Hilola",
+    monogram: "Z & H",
   },
   dateISO: "2026-12-26T18:00:00+05:00",
   timezone: "Asia/Tashkent",
@@ -95,7 +95,7 @@ export const wedding: WeddingConfig = {
   },
   share: {
     url: "",
-    telegramText: "Sizni Zufarbek va Madinaning nikoh to‘yiga taklif qilamiz!",
+    telegramText: "Sizni Zufarbek va Hilolaning nikoh to‘yiga taklif qilamiz!",
   },
   theme: {
     cream: "#fbf7ef",
