@@ -80,7 +80,7 @@ export const wedding: WeddingConfig = {
   timezone: "Asia/Tashkent",
   venue: {
     name: "“Navro‘z” tantanalar saroyi",
-    address: "Toshkent shahri, Chilonzor tumani, Bunyodkor shoh ko‘chasi, 1-uy",
+    address: "Xorazm viloyati, Urganch shahri, Bunyodkor shoh ko‘chasi, 1-uy",
     landmark: "Xalqlar do‘stligi maydoni yaqinida",
     lat: 41.2756,
     lng: 69.2043,
