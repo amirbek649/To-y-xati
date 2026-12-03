@@ -37,6 +37,15 @@ export interface WeddingConfig {
     /** Telegram ulashish matni. */
     telegramText: string;
   };
+  gift: {
+    /** To'yona karta blokini ko'rsatish yoki yashirish. */
+    enabled: boolean;
+    title: string;
+    description: string;
+    cardNumber: string;
+    cardLabel: string;
+    cardHolder?: string;
+  };
   theme: {
     cream: string;
     ivory: string;
@@ -79,9 +88,9 @@ export const wedding: WeddingConfig = {
   dateISO: "2027-01-07T18:00:00+05:00",
   timezone: "Asia/Tashkent",
   venue: {
-    name: "“Navro‘z” tantanalar saroyi",
-    address: "Xorazm viloyati, Urganch shahri, Bunyodkor shoh ko‘chasi, 1-uy",
-    landmark: "Xalqlar do‘stligi maydoni yaqinida",
+    name: "“Yog‘du” to‘yxonasi",
+    address: "Xorazm viloyati, Xiva shahri ,Bunyodkor ko'chasi",
+    landmark: "Karvonsaroy yaqinida",
     lat: 41.2756,
     lng: 69.2043,
     googleMapsUrl: "",
@@ -96,6 +105,15 @@ export const wedding: WeddingConfig = {
   share: {
     url: "",
     telegramText: "Sizni Zufarbek va Hilolaning nikoh to‘yiga taklif qilamiz!",
+  },
+  gift: {
+    enabled: true,
+    title: "To‘yona uchun karta (ixtiyoriy)",
+    description:
+      "Masofadan tabrik yo‘llamoqchi bo‘lsangiz, karta raqamidan nusxa olishingiz va xohlasangiz chek yoki rasm yuborishingiz mumkin.",
+    cardNumber: "9860483596325222",
+    cardLabel: "HUMO",
+    cardHolder: "",
   },
   theme: {
     cream: "#fbf7ef",
@@ -146,6 +164,11 @@ export function getTelegramShareUrl(targetUrl: string): string {
   const url = wedding.share.url.trim() || targetUrl;
   const text = wedding.share.telegramText || wedding.texts.invite;
   return `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`;
+}
+
+export function formatCardNumber(cardNumber: string): string {
+  const digits = cardNumber.replace(/\D/g, "");
+  return digits.replace(/(.{4})/g, "$1 ").trim() || cardNumber;
 }
 
 export function hexToRgbChannels(hex: string, fallback: string): string {

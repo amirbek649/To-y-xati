@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import type { Metadata, Viewport } from "next";
@@ -36,16 +37,27 @@ function getSiteBaseUrl(): URL {
   return new URL("http://localhost:3000");
 }
 
-function hasCustomOgFile(): boolean {
-  const rel = wedding.media.ogImage.replace(/^\//, "");
-  if (!rel) return false;
-  return fs.existsSync(path.join(process.cwd(), "public", rel));
+function resolveOgImageUrl(): string {
+  const cleanPath = wedding.media.ogImage.split("?")[0].trim();
+  const rel = cleanPath.replace(/^\//, "");
+  if (rel) {
+    const abs = path.join(process.cwd(), "public", rel);
+    if (fs.existsSync(abs)) {
+      const hash = crypto
+        .createHash("sha256")
+        .update(fs.readFileSync(abs))
+        .digest("hex")
+        .slice(0, 10);
+      return `/${rel}?v=${hash}`;
+    }
+  }
+  return "/api/og";
 }
 
 export function generateMetadata(): Metadata {
   const dateInfo = formatTashkentDate(wedding.dateISO, wedding.timezone);
   const description = `${wedding.texts.invite} • ${dateInfo.fullDateText}, soat ${dateInfo.timeText} • ${wedding.venue.name}`;
-  const customOg = hasCustomOgFile() ? [wedding.media.ogImage] : undefined;
+  const ogImageUrl = resolveOgImageUrl();
 
   return {
     metadataBase: getSiteBaseUrl(),
@@ -56,13 +68,20 @@ export function generateMetadata(): Metadata {
       description,
       type: "website",
       locale: "uz_UZ",
-      ...(customOg ? { images: customOg } : {}),
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: weddingTitle,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: weddingTitle,
       description,
-      ...(customOg ? { images: customOg } : {}),
+      images: [ogImageUrl],
     },
   };
 }

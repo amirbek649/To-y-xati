@@ -5,12 +5,15 @@ import {
   sendRsvpTelegramNotification,
 } from "@/lib/telegram";
 
-interface RsvpRequestBody {
+const MAX_PHOTO_BYTES = 4 * 1024 * 1024; // 4 MB
+
+interface ParsedRsvpInput {
   name?: unknown;
   attending?: unknown;
   guests?: unknown;
   note?: unknown;
   website?: unknown;
+  photo: File | null;
 }
 
 // Oddiy in-memory rate limit (bitta IP uchun 10 daqiqada maksimal 12 ta so'rov)
@@ -48,6 +51,47 @@ function getClientIp(req: Request): string {
   return req.headers.get("x-real-ip") || "unknown";
 }
 
+function isValidImageFile(file: File): boolean {
+  if (file.type.startsWith("image/")) return true;
+  return /\.(jpe?g|png|webp|gif|heic|heif)$/i.test(file.name);
+}
+
+async function parseRequestBody(req: Request): Promise<ParsedRsvpInput> {
+  const contentType = req.headers.get("content-type") || "";
+  if (contentType.includes("multipart/form-data")) {
+    const formData = await req.formData();
+    const rawPhoto = formData.get("photo");
+    const photo =
+      rawPhoto instanceof File && rawPhoto.size > 0 ? rawPhoto : null;
+    const rawAttending = formData.get("attending");
+    const attending =
+      rawAttending === "true"
+        ? true
+        : rawAttending === "false"
+          ? false
+          : undefined;
+
+    return {
+      name: formData.get("name"),
+      attending,
+      guests: formData.get("guests"),
+      note: formData.get("note"),
+      website: formData.get("website"),
+      photo,
+    };
+  }
+
+  const json = (await req.json()) as Record<string, unknown>;
+  return {
+    name: json.name,
+    attending: json.attending,
+    guests: json.guests,
+    note: json.note,
+    website: json.website,
+    photo: null,
+  };
+}
+
 export async function POST(req: Request) {
   const supabase = getSupabaseAdmin();
   const telegramReady = isTelegramConfigured();
@@ -70,9 +114,9 @@ export async function POST(req: Request) {
     );
   }
 
-  let body: RsvpRequestBody;
+  let body: ParsedRsvpInput;
   try {
-    body = (await req.json()) as RsvpRequestBody;
+    body = await parseRequestBody(req);
   } catch {
     return NextResponse.json(
       { error: "So‘rov formati noto‘g‘ri." },
@@ -99,6 +143,21 @@ export async function POST(req: Request) {
       { error: "Kelish-kelmaslik holatini tanlang." },
       { status: 400 }
     );
+  }
+
+  if (body.photo) {
+    if (!isValidImageFile(body.photo)) {
+      return NextResponse.json(
+        { error: "Faqat rasm faylini (JPG, PNG, WEBP) yuklash mumkin." },
+        { status: 400 }
+      );
+    }
+    if (body.photo.size > MAX_PHOTO_BYTES) {
+      return NextResponse.json(
+        { error: "Rasm hajmi 4 MB dan oshmasligi kerak." },
+        { status: 400 }
+      );
+    }
   }
 
   const attending = body.attending;
@@ -139,11 +198,11 @@ export async function POST(req: Request) {
       attending,
       guests,
       note,
+      photo: body.photo,
     });
 
     if (!tgResult.sent) {
       console.error("Telegram RSVP notification error:", tgResult.error);
-      // Agar Supabase ham ulanmagan bo'lsa, xatolik qaytariladi
       if (!supabase) {
         return NextResponse.json(
           { error: "Xabarni Telegramga yuborishda xatolik yuz berdi. Keyinroq urinib ko‘ring." },

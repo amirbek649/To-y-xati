@@ -44,6 +44,7 @@ export interface RsvpNotificationPayload {
   attending: boolean;
   guests: number;
   note: string;
+  photo?: File | null;
 }
 
 export async function sendRsvpTelegramNotification(
@@ -85,25 +86,68 @@ export async function sendRsvpTelegramNotification(
     lines.push(`💬 <b>Izoh:</b> ${escapeHtml(payload.note)}`);
   }
 
+  if (payload.photo) {
+    lines.push("🎁 <b>Ilova:</b> To‘yona / tabrik rasmi yuborildi");
+  }
+
   lines.push(`🕒 <b>Vaqt:</b> ${getTashkentTimestamp()} (Toshkent)`);
 
   const text = lines.join("\n");
-  const endpoint = `https://api.telegram.org/bot${token}/sendMessage`;
 
   try {
+    let photoBuffer: ArrayBuffer | null = null;
+    let photoType = "image/jpeg";
+    let photoName = "photo.jpg";
+
+    if (payload.photo) {
+      photoBuffer = await payload.photo.arrayBuffer();
+      photoType = payload.photo.type || "image/jpeg";
+      photoName = payload.photo.name || "photo.jpg";
+    }
+
     const results = await Promise.all(
       chatIds.map(async (chatId) => {
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            chat_id: chatId,
-            text,
-            parse_mode: "HTML",
-            disable_web_page_preview: true,
-          }),
-          signal: AbortSignal.timeout(8000),
-        });
+        if (photoBuffer) {
+          const form = new FormData();
+          form.append("chat_id", chatId);
+          form.append(
+            "photo",
+            new Blob([photoBuffer], { type: photoType }),
+            photoName
+          );
+          form.append("caption", text.slice(0, 1024));
+          form.append("parse_mode", "HTML");
+
+          const res = await fetch(
+            `https://api.telegram.org/bot${token}/sendPhoto`,
+            {
+              method: "POST",
+              body: form,
+              signal: AbortSignal.timeout(15000),
+            }
+          );
+
+          if (!res.ok) {
+            const detail = await res.text().catch(() => "");
+            return { ok: false, detail: `HTTP ${res.status} ${detail}`.trim() };
+          }
+          return { ok: true, detail: "" };
+        }
+
+        const res = await fetch(
+          `https://api.telegram.org/bot${token}/sendMessage`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              chat_id: chatId,
+              text,
+              parse_mode: "HTML",
+              disable_web_page_preview: true,
+            }),
+            signal: AbortSignal.timeout(8000),
+          }
+        );
 
         if (!res.ok) {
           const detail = await res.text().catch(() => "");

@@ -3,14 +3,8 @@ import { wedding } from "@/config/wedding";
 import { formatTashkentDate } from "@/lib/date";
 
 export const runtime = "edge";
-export const alt = `${wedding.couple.groom} & ${wedding.couple.bride} — To‘y taklifnomasi`;
-export const size = {
-  width: 1200,
-  height: 630,
-};
-export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+export function GET() {
   const dateInfo = formatTashkentDate(wedding.dateISO, wedding.timezone);
 
   return new ImageResponse(
@@ -113,6 +107,6 @@ export default function OpenGraphImage() {
         </div>
       </div>
     ),
-    { ...size }
+    { width: 1200, height: 630 }
   );
 }
