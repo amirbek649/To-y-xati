@@ -28,6 +28,8 @@ export interface WeddingConfig {
     ogImage: string;
     /** public/music/ papkasidagi ruxsat etilgan audio fayl. */
     music: string;
+    /** RSVP yuborilgandan keyingi Lottie JSON animatsiya yo'li. */
+    rsvpAnimation: string;
   };
   share: {
     /** Bo'sh bo'lsa joriy sahifa havolasi ishlatiladi. */
@@ -89,6 +91,7 @@ export const wedding: WeddingConfig = {
     couplePhoto: "/images/couple.jpg",
     ogImage: "/images/og.jpg",
     music: "/music/music.mp3",
+    rsvpAnimation: "/animations/rsvp-success.json",
   },
   share: {
     url: "",

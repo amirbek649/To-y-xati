@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Check, Info, Loader2, Minus, Plus, X } from "lucide-react";
 import { wedding } from "@/config/wedding";
 import { FloralDivider } from "./FloralOrnament";
+import RsvpSuccessAnimation from "./RsvpSuccessAnimation";
 
 interface RsvpFormProps {
   isConfigured: boolean;
@@ -104,9 +105,7 @@ export default function RsvpForm({ isConfigured }: RsvpFormProps) {
           role="status"
           className="space-y-4 rounded-2xl border border-gold/30 bg-champagne/25 px-5 py-7"
         >
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gold text-white shadow-card">
-            <Check className="h-6 w-6" aria-hidden="true" />
-          </div>
+          <RsvpSuccessAnimation />
           <p className="font-serif text-2xl leading-snug text-gold-dark">
             {attending ? wedding.texts.thanksYes : wedding.texts.thanksNo}
           </p>

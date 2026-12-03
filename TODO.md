@@ -5,6 +5,7 @@
 - [x] `src/lib/date.ts`, `src/lib/supabase.ts` va `src/lib/telegram.ts` yordamchi modullarini yaratish
 - [x] Nafis konvert ochilish ekrani (`EnvelopeCover`), gul bezaklari (`FloralOrnament`), musiqa, taymer, xarita va ulashish bo‘limlarini yaratish
 - [x] `/api/rsvp` endpointiga validatsiya, rate-limit, honeypot, Supabase va Telegram Bot bildirishnomalarini ulash
+- [x] `public/animations/rsvp-success.json` Lottie animatsiyasini `RsvpSuccessAnimation` orqali `RsvpForm` ga ulash
 - [x] `tsc --noEmit`, `npm run build` va ishlab turgan server endpointlarini tekshirish
 - [x] `README.md` ni to‘liq o‘rnatish, Telegram Bot va Vercel deploy qo‘llanmasi bilan yangilash
 
