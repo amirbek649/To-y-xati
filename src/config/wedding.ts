@@ -76,7 +76,7 @@ export const wedding: WeddingConfig = {
     bride: "Hilola",
     monogram: "Z & H",
   },
-  dateISO: "2026-12-26T18:00:00+05:00",
+  dateISO: "2027-01-7T18:00:00+05:00",
   timezone: "Asia/Tashkent",
   venue: {
     name: "“Navro‘z” tantanalar saroyi",
