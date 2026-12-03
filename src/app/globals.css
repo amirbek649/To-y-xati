@@ -26,11 +26,35 @@ body {
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(22px);
+    transform: translateY(26px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes cardUnfold {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.965);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes softScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
@@ -41,6 +65,18 @@ body {
   }
   50% {
     transform: translateY(-6px);
+  }
+}
+
+@keyframes scrollCue {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(5px);
   }
 }
 
@@ -66,6 +102,50 @@ body {
   }
 }
 
+@keyframes petalDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  12% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(28px, 105vh, 0) rotate(140deg);
+  }
+}
+
+@keyframes petalDriftReverse {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  15% {
+    opacity: 0.5;
+  }
+  85% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-26px, 105vh, 0) rotate(-130deg);
+  }
+}
+
+@keyframes goldSheen {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  35%,
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
 @keyframes eqBar {
   0%,
   100% {
@@ -76,16 +156,74 @@ body {
   }
 }
 
+/* Scroll orqali ochiladigan animatsiyalar */
 .reveal {
   opacity: 0;
+  will-change: transform, opacity;
 }
 
-.reveal.in {
-  animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.reveal[data-variant="rise"].in {
+  animation: fadeUp 0.9s cubic-bezier(0.19, 1, 0.22, 1) var(--reveal-delay, 0ms) forwards;
+}
+
+.reveal[data-variant="unfold"].in {
+  animation: cardUnfold 0.95s cubic-bezier(0.19, 1, 0.22, 1) var(--reveal-delay, 0ms) forwards;
+}
+
+.reveal[data-variant="scale-soft"].in {
+  animation: softScaleIn 0.85s cubic-bezier(0.19, 1, 0.22, 1) var(--reveal-delay, 0ms) forwards;
+}
+
+/* Gul chiziqlari va burchak bezaklarining ochilishi */
+.floral-line {
+  transform: scaleX(0);
+  transition: transform 0.95s cubic-bezier(0.19, 1, 0.22, 1) 0.15s;
+}
+
+.reveal.in .floral-line,
+.animate-invitation-enter .floral-line,
+.envelope-ready .floral-line {
+  transform: scaleX(1);
+}
+
+.floral-bloom {
+  opacity: 0;
+  transform: scale(0.75) rotate(-8deg);
+  transition:
+    opacity 0.7s ease 0.15s,
+    transform 0.85s cubic-bezier(0.19, 1, 0.22, 1) 0.15s;
+}
+
+.reveal.in .floral-bloom,
+.animate-invitation-enter .floral-bloom,
+.envelope-ready .floral-bloom {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.corner-flourish {
+  opacity: 0;
+  transition: opacity 0.9s ease 0.25s;
+}
+
+.reveal.in .corner-flourish,
+.animate-invitation-enter .corner-flourish,
+.envelope-ready .corner-flourish {
+  opacity: 1;
+}
+
+/* Qahramon qismi bosqichma-bosqich ochilishi */
+.hero-stagger {
+  opacity: 0;
+  animation: fadeUp 0.85s cubic-bezier(0.19, 1, 0.22, 1) var(--hero-delay, 0ms) forwards;
 }
 
 .animate-float-slow {
   animation: floatSlow 4s ease-in-out infinite;
+}
+
+.animate-scroll-cue {
+  animation: scrollCue 2.4s ease-in-out infinite;
 }
 
 .animate-invitation-enter {
@@ -94,6 +232,18 @@ body {
 
 .animate-envelope-exit {
   animation: envelopeFadeOut 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-gold-sheen {
+  animation: goldSheen 6.5s ease-in-out 1.5s infinite;
+}
+
+.petal-drift {
+  animation: petalDrift var(--petal-duration, 18s) linear var(--petal-delay, 0s) infinite;
+}
+
+.petal-drift-reverse {
+  animation: petalDriftReverse var(--petal-duration, 20s) linear var(--petal-delay, 0s) infinite;
 }
 
 .eq-bar-1 {
@@ -108,7 +258,7 @@ body {
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-medium tracking-wide text-white shadow-card transition duration-200 hover:bg-gold-dark active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-60;
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gold px-7 py-3.5 text-sm font-medium tracking-wide text-white shadow-card transition duration-200 hover:bg-gold-dark active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-outline {
@@ -131,7 +281,20 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .reveal {
+  .reveal,
+  .hero-stagger,
+  .corner-flourish,
+  .floral-bloom {
     opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .floral-line {
+    transform: scaleX(1) !important;
+  }
+  .petal-drift,
+  .petal-drift-reverse,
+  .animate-gold-sheen {
+    display: none !important;
   }
 }

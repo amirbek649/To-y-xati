@@ -29,7 +29,7 @@ export default function EnvelopeCover({
       />
 
       {/* Konvert kartasi */}
-      <div className="luxury-card relative w-full max-w-md overflow-hidden px-6 pb-10 pt-8 text-center sm:px-10 sm:pb-12 sm:pt-10">
+      <div className="luxury-card envelope-ready relative w-full max-w-md overflow-hidden px-6 pb-10 pt-8 text-center sm:px-10 sm:pb-12 sm:pt-10">
         <CornerFlourish position="top-left" />
         <CornerFlourish position="top-right" />
         <CornerFlourish position="bottom-left" />
@@ -100,8 +100,12 @@ export default function EnvelopeCover({
               disabled={isOpening}
               className="btn-primary w-full sm:w-auto sm:min-w-[230px]"
             >
-              <Sparkles className="h-4 w-4" aria-hidden="true" />
-              <span>{wedding.texts.openButton}</span>
+              <span
+                aria-hidden="true"
+                className="animate-gold-sheen pointer-events-none absolute inset-y-0 w-10 bg-gradient-to-r from-transparent via-white/25 to-transparent"
+              />
+              <Sparkles className="relative h-4 w-4" aria-hidden="true" />
+              <span className="relative">{wedding.texts.openButton}</span>
             </button>
           </div>
         </div>

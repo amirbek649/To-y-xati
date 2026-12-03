@@ -4,14 +4,14 @@ export function FloralDivider({ className = "" }: { className?: string }) {
       className={`flex items-center justify-center gap-3 text-gold/75 ${className}`}
       aria-hidden="true"
     >
-      <span className="h-px w-12 bg-gradient-to-r from-transparent to-gold/50 sm:w-16" />
+      <span className="floral-line h-px w-12 origin-right bg-gradient-to-r from-transparent to-gold/55 sm:w-16" />
       <svg
         width="36"
         height="20"
         viewBox="0 0 36 20"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="shrink-0"
+        className="floral-bloom shrink-0"
       >
         <path
           d="M18 3C16.2 6.8 14.5 9.2 11 10C14.5 10.8 16.2 13.2 18 17C19.8 13.2 21.5 10.8 25 10C21.5 9.2 19.8 6.8 18 3Z"
@@ -33,7 +33,7 @@ export function FloralDivider({ className = "" }: { className?: string }) {
         />
         <circle cx="18" cy="10" r="1.4" fill="currentColor" />
       </svg>
-      <span className="h-px w-12 bg-gradient-to-l from-transparent to-gold/50 sm:w-16" />
+      <span className="floral-line h-px w-12 origin-left bg-gradient-to-l from-transparent to-gold/55 sm:w-16" />
     </div>
   );
 }
@@ -58,7 +58,7 @@ export function CornerFlourish({
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
-      className={`pointer-events-none absolute text-gold/35 ${rotateClass}`}
+      className={`corner-flourish pointer-events-none absolute text-gold/35 ${rotateClass}`}
     >
       <path
         d="M2 24C2 11.8 11.8 2 24 2"
@@ -87,11 +87,12 @@ export function CornerFlourish({
 export function WaxSeal({ monogram }: { monogram: string }) {
   return (
     <div
-      className="relative flex h-16 w-16 items-center justify-center rounded-full border border-gold-light/80 bg-gradient-to-br from-gold-light via-gold to-gold-dark text-ivory shadow-lg ring-4 ring-gold/15"
+      className="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border border-gold-light/80 bg-gradient-to-br from-gold-light via-gold to-gold-dark text-ivory shadow-lg ring-4 ring-gold/15"
       aria-hidden="true"
     >
       <span className="pointer-events-none absolute inset-1 rounded-full border border-ivory/40" />
-      <span className="font-serif text-base font-semibold tracking-wider">
+      <span className="animate-gold-sheen pointer-events-none absolute inset-y-0 w-6 bg-gradient-to-r from-transparent via-white/35 to-transparent" />
+      <span className="relative font-serif text-base font-semibold tracking-wider">
         {monogram}
       </span>
     </div>

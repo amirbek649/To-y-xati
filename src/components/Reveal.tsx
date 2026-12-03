@@ -5,9 +5,16 @@ import { useEffect, useRef } from "react";
 interface RevealProps {
   children: React.ReactNode;
   className?: string;
+  variant?: "rise" | "unfold" | "scale-soft";
+  delayMs?: number;
 }
 
-export default function Reveal({ children, className = "" }: RevealProps) {
+export default function Reveal({
+  children,
+  className = "",
+  variant = "rise",
+  delayMs = 0,
+}: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -26,7 +33,7 @@ export default function Reveal({ children, className = "" }: RevealProps) {
           observer.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.14, rootMargin: "0px 0px -30px 0px" }
     );
 
     observer.observe(el);
@@ -34,7 +41,12 @@ export default function Reveal({ children, className = "" }: RevealProps) {
   }, []);
 
   return (
-    <div ref={ref} className={`reveal ${className}`}>
+    <div
+      ref={ref}
+      data-variant={variant}
+      style={{ "--reveal-delay": `${delayMs}ms` } as React.CSSProperties}
+      className={`reveal ${className}`}
+    >
       {children}
     </div>
   );
