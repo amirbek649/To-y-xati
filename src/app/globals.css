@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-cream-rgb: 251 247 239;
+  --color-ivory-rgb: 255 253 249;
+  --color-champagne-rgb: 242 229 205;
+  --color-gold-rgb: 184 145 70;
+  --color-gold-light-rgb: 216 189 128;
+  --color-gold-dark-rgb: 143 109 44;
+  --color-ink-rgb: 61 49 36;
+  --color-muted-ink-rgb: 118 101 82;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: rgb(var(--color-cream-rgb));
+  color: rgb(var(--color-ink-rgb));
+  overflow-x: hidden;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes envelopeFadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes invitationEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes eqBar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.reveal {
+  opacity: 0;
+}
+
+.reveal.in {
+  animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-float-slow {
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+.animate-invitation-enter {
+  animation: invitationEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-envelope-exit {
+  animation: envelopeFadeOut 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.eq-bar-1 {
+  animation: eqBar 0.9s ease-in-out infinite;
+}
+.eq-bar-2 {
+  animation: eqBar 0.9s ease-in-out 0.2s infinite;
+}
+.eq-bar-3 {
+  animation: eqBar 0.9s ease-in-out 0.4s infinite;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-medium tracking-wide text-white shadow-card transition duration-200 hover:bg-gold-dark active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-gold/50 bg-ivory/80 px-6 py-3 text-sm font-medium tracking-wide text-gold-dark backdrop-blur-sm transition duration-200 hover:border-gold hover:bg-champagne/40 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .luxury-card {
+    @apply relative rounded-[2rem] border border-gold/25 bg-ivory/85 shadow-soft backdrop-blur-md;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+  }
+}
