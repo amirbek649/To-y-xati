@@ -85,16 +85,16 @@ export const wedding: WeddingConfig = {
     bride: "Hilola",
     monogram: "Z & H",
   },
-  dateISO: "2027-01-07T18:00:00+05:00",
+  dateISO: "2027-01-08T18:00:00+05:00",
   timezone: "Asia/Tashkent",
   venue: {
     name: "“Yog‘du” to‘yxonasi",
-    address: "Xorazm viloyati, Xiva shahri ,Bunyodkor ko'chasi",
-    landmark: "Karvonsaroy yaqinida",
-    lat: 41.2756,
-    lng: 69.2043,
-    googleMapsUrl: "",
-    yandexMapsUrl: "",
+    address: "Xorazm viloyati, Xiva shahri ,Farovonlik ko'chasi, 1-uy ",
+    landmark: " Qibla Tozabog' majmuasi yaqinida",
+    lat: 41.3714904,
+    lng: 60.3414664,
+    googleMapsUrl: "https://maps.app.goo.gl/XX4ybkCVC6xwNZcZ6",
+    yandexMapsUrl: "https://yandex.uz/maps/-/CXw8JOos",
   },
   media: {
     couplePhoto: "/images/couple.jpg",
@@ -111,7 +111,7 @@ export const wedding: WeddingConfig = {
     title: "To‘yona uchun karta (ixtiyoriy)",
     description:
       "Masofadan tabrik yo‘llamoqchi bo‘lsangiz, karta raqamidan nusxa olishingiz va xohlasangiz chek yoki rasm yuborishingiz mumkin.",
-    cardNumber: "9860483596325222",
+    cardNumber: "7777777777777777",
     cardLabel: "HUMO",
     cardHolder: "",
   },
@@ -156,7 +156,7 @@ export function getMapLinks() {
     yandex:
       yandexMapsUrl.trim() ||
       `https://yandex.com/maps/?pt=${lng},${lat}&z=16&l=map`,
-    embed: `https://maps.google.com/maps?q=${lat},${lng}&z=15&output=embed`,
+    embed: `https://maps.google.com/maps?q=${lat},${lng}&z=16&output=embed`,
   };
 }
 
